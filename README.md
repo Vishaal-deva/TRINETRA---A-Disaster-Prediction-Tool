@@ -14,7 +14,7 @@ The working prototype is scoped to one river, the Rishiganga, using a real ~8x9 
 
 | Component | Status |
 |---|---|
-| Real DEM (SRTM GL1, ~30 m) for Cauvery | Done |
+| Real DEM (SRTM GL1, ~30 m) for River Cauvery | Done |
 | Flow routing (depression fill + D8) and channel extraction | Done |
 | Source-to-sink river polyline (206 points, ~8.85 km) | Done |
 | FastAPI backend with Google Earth Engine access | Running locally |
