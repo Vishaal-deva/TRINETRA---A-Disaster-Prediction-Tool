@@ -1,16 +1,11 @@
-# TRINETRA - Dam-Break Disaster Prediction Tool
+# TRINETRA - Dam-Break Disaster Prediction TOOL
+ SIH 2026, PS 26161 (NTRO, Software, Disaster Management)
 
-Team Kshetra Labs | SIH 2026, PS 26161 (NTRO, Software, Disaster Management)
+## Current status (TRL 3)
+
+Simulation link available (Demo)
 
 Live demo: https://trinetra-lovat.vercel.app
-
-## What it does
-
-TRINETRA predicts dam-break and flash-flood events instead of only simulating them afterwards. It watches surrounding calamity signals (seismic, landslide, rainfall) together with abnormal water-pressure differential, and uses them as detection triggers for a downstream inundation forecast.
-
-The demo is scoped to the Cauvery river: seven dams, three natural blockages, and a terrain-based breach and inundation view that starts at the dam you pick (Mettur by default). The terrain and flow-routing pipeline was first built and validated on a real Rishiganga tile and is kept in the repo as the reference implementation.
-
-## Current status (TRL 2 -> 3)
 
 | Component | Status |
 |---|---|
@@ -18,14 +13,22 @@ The demo is scoped to the Cauvery river: seven dams, three natural blockages, an
 | Cauvery dams (7) and natural blockages (3: Shivanasamudra, Mekedatu, Hogenakkal) | Done |
 | Cauvery split into 7 linked reaches (cut at mainstem dams and gorges) | Done |
 | FastAPI backend serving the Cauvery path, dams, blockages and reaches | Done, tested |
+| SRTM elevation profile along the Cauvery (1204 m at source to 4 m at sink) | Done (indicative, path is straight segments) |
 | Cesium + Vite frontend with breach and inundation view | Working (carries its own copy of the Cauvery data) |
 | Real DEM, depression fill + D8 flow routing, channel extraction (Rishiganga) | Done (reference pipeline) |
-| SRTM elevation profile along the Cauvery | Script ready, needs one run with Earth Engine access |
+| CHIRPS rainfall pull (catchment rainfall depth to water volume) | In progress |
+| Volume-based flood fill (bathtub model with a water budget) | Planned |
 | Cauvery DEM through the D8 pipeline (DEM-derived centreline) | Planned |
 | Hydrodynamic simulation core (SPH + Delft3D) | Planned |
 | AI trigger classifier (breach probability) | Planned |
-| Sentinel-1/2 and CHIRPS data pulls | Planned |
+| Sentinel-1/2 data pulls | Planned |
 | Authority dashboard | Planned |
+
+## What it does
+
+TRINETRA predicts dam-break and flash-flood events instead of only simulating them afterwards. It watches surrounding calamity signals (seismic, landslide, rainfall) together with abnormal water-pressure differential, and uses them as detection triggers for a downstream inundation forecast.
+
+The demo is scoped to the Cauvery river: seven dams, three natural blockages, and a terrain-based breach and inundation view that starts at the dam you pick (Mettur by default). The terrain and flow-routing pipeline was first built and validated on a real Rishiganga tile and is kept in the repo as the reference implementation.
 
 ## Architecture
 
@@ -118,7 +121,3 @@ Open the local URL that Vite prints. The frontend needs `VITE_CESIUM_ION_TOKEN` 
 - The breach view is an elevation-based flood fill, not a hydrodynamic solve. It shows where water could go, not depth or timing.
 - Dam capacity and height figures are entered by hand and have not been cross-checked against CWC records.
 - On the Rishiganga tile, the dam site was never anchored to the real dam; the DEM max flow-accumulation point (30.40458 N, 79.73403 E) sits upstream of it.
-
-## Team
-
-Kshetra Labs
